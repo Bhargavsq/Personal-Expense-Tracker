@@ -12,13 +12,22 @@ import Budgets from "./pages/Budgets";
 import Bills from "./pages/Bills";
 import Goals from "./pages/Goals";
 import Reports from "./pages/Reports";
+import NotFound from "./pages/NotFound";
 
 import DashboardLayout from "./layouts/DashboardLayout";
 
 function App() {
+    const token = localStorage.getItem("token");
     return (
         <BrowserRouter>
             <Routes>
+                {/* Open website */}
+                <Route path="/"
+                element={
+                    token?<Navigate to="/dashboard" replace /> : <Navigate to="/login" replace />
+                }
+                />
+                
 
                 {/* Authentication */}
                 <Route path="/login" element={<Login />} />
@@ -97,11 +106,8 @@ function App() {
                     }
                 />
 
-                {/* Default */}
-                <Route
-                    path="/"
-                    element={<Navigate to="/dashboard" replace />}
-                />
+                {/* Unknown URL */}
+                {/* <Route path="*" element={<NotFound />} /> */}
 
             </Routes>
         </BrowserRouter>

@@ -3,6 +3,7 @@ import axios from "axios";
 import { Link, useNavigate } from "react-router-dom";
 
 function Login() {
+  
     const navigate = useNavigate();
 
     const [formData, setFormData] = useState({
@@ -37,7 +38,7 @@ function Login() {
                 JSON.stringify(response.data.user)
             );
 
-            setMessage("Login successful!");
+            // setMessage("Login successful!");
             navigate("/dashboard");
 
             console.log("Token:", response.data.token);

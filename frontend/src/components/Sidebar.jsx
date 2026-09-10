@@ -6,42 +6,41 @@ function Sidebar() {
         {
             name: "Dashboard",
             path: "/dashboard",
-            icon: "🏠",
-        },
+        },  
         {
             name: "Transactions",
             path: "/transactions",
-            icon: "💳",
+            
         },
         {
             name: "Calendar",
             path: "/calendar",
-            icon: "📅",
+            
         },
         {
             name: "Analysis",
             path: "/analysis",
-            icon: "📊",
+            
         },
         {
             name: "Budgets",
             path: "/budgets",
-            icon: "💰",
+            
         },
         {
             name: "Bills",
             path: "/bills",
-            icon: "🧾",
+            
         },
         {
             name: "Goals",
             path: "/goals",
-            icon: "🎯",
+            
         },
         {
             name: "Reports",
             path: "/reports",
-            icon: "📑",
+            
         },
     ];
 
@@ -51,7 +50,7 @@ function Sidebar() {
             {/* Logo */}
             <div className="mb-8">
                 <h1 className="text-xl font-bold text-gray-800">
-                    💰 Expense Tracker
+                    Expense Tracker
                 </h1>
 
                 <p className="text-xs text-gray-500 mt-1">
