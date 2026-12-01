@@ -41,7 +41,7 @@ function Login() {
             // setMessage("Login successful!");
             navigate("/dashboard");
 
-            console.log("Token:", response.data.token);
+            // console.log("Token:", response.data.token);
 
         } catch (error) {
             setMessage(

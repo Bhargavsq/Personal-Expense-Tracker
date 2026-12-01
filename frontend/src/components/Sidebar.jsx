@@ -1,7 +1,7 @@
 import React from "react";
 import { NavLink } from "react-router-dom";
 
-function Sidebar() {
+function Sidebar({ isOpen = false, onClose = () => {} }) {
     const menuItems = [
         {
             name: "Dashboard",
@@ -45,7 +45,20 @@ function Sidebar() {
     ];
 
     return (
-        <aside className="fixed left-0 top-0 h-screen w-64 bg-white/70 backdrop-blur-xl border-r border-white/50 shadow-lg p-5">
+        <>
+        {isOpen && (
+            <button
+                type="button"
+                aria-label="Close navigation menu"
+                onClick={onClose}
+                className="fixed inset-0 z-40 bg-slate-950/40 md:hidden"
+            />
+        )}
+        <aside
+            id="app-sidebar"
+            aria-label="Main navigation"
+            className={`fixed inset-y-0 left-0 z-50 w-72 max-w-[85vw] overflow-y-auto border-r border-white/50 bg-white/70 p-5 shadow-lg backdrop-blur-xl transition-transform duration-200 md:w-64 md:translate-x-0 ${isOpen ? "translate-x-0" : "-translate-x-full"}`}
+        >
 
             {/* Logo */}
             <div className="mb-8">
@@ -53,7 +66,7 @@ function Sidebar() {
                     Expense Tracker
                 </h1>
 
-                <p className="text-xs text-gray-500 mt-1">
+                <p className="text-xs text-blue-500 mt-1">
                     Personal Finance
                 </p>
             </div>
@@ -65,6 +78,7 @@ function Sidebar() {
                     <NavLink
                         key={item.path}
                         to={item.path}
+                        onClick={onClose}
                         className={({ isActive }) =>
                             `flex items-center gap-3 px-4 py-3 rounded-xl transition-all ${
                                 isActive
@@ -105,6 +119,7 @@ function Sidebar() {
             </div>
 
         </aside>
+        </>
     );
 }
 

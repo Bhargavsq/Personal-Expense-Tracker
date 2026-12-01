@@ -22,7 +22,6 @@ router.get("/", authMiddleware, async (req, res) => {
     }
 });
 
-
 // POST - Add new expense
 router.post("/", authMiddleware, async (req, res) => {
     try {
@@ -139,6 +138,5 @@ router.delete("/:id", authMiddleware, async (req, res) => {
         });
     }
 });
-
 
 module.exports = router;

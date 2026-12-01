@@ -29,7 +29,7 @@ function Register() {
                 formData
             );
 
-            setMessage(response.data.message);
+            // setMessage(response.data.message);
 
             setFormData({
                 name: "",
@@ -51,7 +51,7 @@ function Register() {
     };
 
     return (
-        <div className="min-h-screen bg-gradient-to-br from-slate-100 via-white to-blue-100 flex items-center justify-center px-4">
+        <div className="min-h-screen from-slate-100 via-white to-blue-100 flex items-center justify-center px-4">
 
             <div className="w-full max-w-md bg-white/60 backdrop-blur-xl rounded-2xl shadow-xl border border-white/50 p-8">
 
@@ -165,11 +165,8 @@ function Register() {
                     >
                         Login
                     </Link>
-
                 </p>
-
             </div>
-
         </div>
     );
 }
