@@ -181,20 +181,20 @@ function Dashboard() {
         <section className="mx-auto w-full max-w-7xl">
             <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
                 <div>
-                    <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-100">Dashboard</h2>
-                    <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">A quick look at your spending for {monthLabel}.</p>
+                    <h2 className="text-2xl font-bold text-gray-800">Dashboard</h2>
+                    <p className="mt-1 text-sm text-gray-500">A quick look at your spending for {monthLabel}.</p>
                 </div>
                 <div className="flex flex-wrap gap-3">
                     <Link
                         to="/transactions"
-                        className="inline-flex items-center justify-center rounded-xl border border-gray-200 bg-white/70 px-4 py-2.5 text-sm font-medium text-gray-700 transition hover:bg-white dark:border-gray-700 dark:bg-gray-800 dark:text-gray-200 dark:hover:bg-gray-700"
+                        className="inline-flex items-center justify-center rounded-xl border border-gray-200 bg-white/70 px-4 py-2.5 text-sm font-medium text-gray-700 transition hover:bg-white"
                     >
                         All transactions
                     </Link>
                     <button
                         type="button"
                         onClick={() => setManagerOpen(true)}
-                        className="inline-flex items-center justify-center rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-medium text-white shadow-sm transition hover:bg-blue-700"
+                        className="inline-flex items-center justify-center rounded-xl bg-blue-500/90 px-4 py-2.5 text-sm font-medium text-white shadow-sm transition hover:bg-blue-600"
                     >
                         Add expense
                     </button>
@@ -209,55 +209,55 @@ function Dashboard() {
             )}
 
             <div className="mb-5 grid gap-4 sm:grid-cols-2">
-                <article className="rounded-2xl bg-blue-600 p-5 text-white shadow-sm sm:p-6">
-                    <p className="text-sm font-medium text-blue-100">Total expenses this month</p>
-                    <p className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">
+                <article className="rounded-2xl border border-white/50 bg-white/60 p-5 shadow-sm backdrop-blur-xl sm:p-6">
+                    <p className="text-sm font-medium text-gray-500">Total expenses this month</p>
+                    <p className="mt-2 text-3xl font-bold tracking-tight text-gray-800 sm:text-4xl">
                         {loading ? "—" : formatAmount(dashboardData.monthlyTotal)}
                     </p>
-                    <p className="mt-2 text-sm text-blue-100">{monthLabel}</p>
+                    <p className="mt-2 text-sm text-gray-500">{monthLabel}</p>
                 </article>
-                <article className="rounded-2xl border border-white/60 bg-white/70 p-5 shadow-sm backdrop-blur-xl dark:border-gray-700 dark:bg-gray-800/80 sm:p-6">
-                    <p className="text-sm font-medium text-gray-500 dark:text-gray-400">Transactions this month</p>
-                    <p className="mt-2 text-3xl font-bold tracking-tight text-gray-800 dark:text-gray-100 sm:text-4xl">
+                <article className="rounded-2xl border border-white/50 bg-white/60 p-5 shadow-sm backdrop-blur-xl sm:p-6">
+                    <p className="text-sm font-medium text-gray-500">Transactions this month</p>
+                    <p className="mt-2 text-3xl font-bold tracking-tight text-gray-800 sm:text-4xl">
                         {loading ? "—" : dashboardData.monthlyExpenses.length}
                     </p>
-                    <p className="mt-2 text-sm text-gray-500 dark:text-gray-400">Across all spending categories</p>
+                    <p className="mt-2 text-sm text-gray-500">Across all spending categories</p>
                 </article>
             </div>
 
             <div className="mb-5 grid gap-5 lg:grid-cols-5">
-                <article className="rounded-2xl border border-white/60 bg-white/70 p-5 shadow-sm backdrop-blur-xl dark:border-gray-700 dark:bg-gray-800/80 lg:col-span-3 sm:p-6">
+                <article className="rounded-2xl border border-white/50 bg-white/60 p-5 shadow-sm backdrop-blur-xl lg:col-span-3 sm:p-6">
                     <div className="mb-5">
-                        <h3 className="font-semibold text-gray-800 dark:text-gray-100">Monthly expenses</h3>
-                        <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">Your spending over the last six months</p>
+                        <h3 className="font-semibold text-gray-800">Monthly expenses</h3>
+                        <p className="mt-1 text-sm text-gray-500">Your spending over the last six months</p>
                     </div>
                     {loading ? (
                         <div className="flex h-52 items-center justify-center text-sm text-gray-500">Loading chart...</div>
                     ) : (
                         <div className="relative h-52 px-1 pt-2" role="img" aria-label={`Monthly expenses for the last six months. Highest month: ${formatAmount(dashboardData.chartMaximum)}.`}>
                             <div aria-hidden="true" className="absolute inset-x-0 bottom-8 top-2 flex flex-col justify-between">
-                                <span className="border-t border-dashed border-gray-200 dark:border-gray-700" />
-                                <span className="border-t border-dashed border-gray-200 dark:border-gray-700" />
-                                <span className="border-t border-dashed border-gray-200 dark:border-gray-700" />
-                                <span className="border-t border-gray-200 dark:border-gray-700" />
+                                <span className="border-t border-dashed border-gray-200" />
+                                <span className="border-t border-dashed border-gray-200" />
+                                <span className="border-t border-dashed border-gray-200" />
+                                <span className="border-t border-gray-200" />
                             </div>
                             <div className="relative flex h-full items-end justify-around gap-2">
                                 {dashboardData.months.map((month) => {
                                     const height = dashboardData.chartMaximum ? (month.total / dashboardData.chartMaximum) * 100 : 0;
                                     return (
                                         <div key={month.key} className="flex h-full min-w-0 flex-1 flex-col items-center justify-end gap-2">
-                                            <span className="max-w-full truncate text-[10px] text-gray-500 dark:text-gray-400 sm:text-xs" title={formatAmount(month.total)}>
+                                            <span className="max-w-full truncate text-[10px] text-gray-500 sm:text-xs" title={formatAmount(month.total)}>
                                                 {compactCurrencyFormatter.format(month.total)}
                                             </span>
                                             <div className="flex h-[calc(100%-2rem)] w-full items-end justify-center">
                                                 <div
                                                     title={`${month.label}: ${formatAmount(month.total)}`}
                                                     aria-label={`${month.label}: ${formatAmount(month.total)}`}
-                                                    className={`w-full max-w-12 rounded-t-md transition-all ${month.current ? "bg-blue-600" : "bg-blue-200 dark:bg-blue-900"}`}
+                                                     className={`w-full max-w-12 rounded-t-md transition-all ${month.current ? "bg-blue-600" : "bg-blue-200"}`}
                                                     style={{ height: `${Math.max(height, month.total > 0 ? 4 : 0)}%` }}
                                                 />
                                             </div>
-                                            <span className={`text-xs ${month.current ? "font-semibold text-blue-700 dark:text-blue-300" : "text-gray-500 dark:text-gray-400"}`}>{month.label}</span>
+                                            <span className={`text-xs ${month.current ? "font-semibold text-blue-700" : "text-gray-500"}`}>{month.label}</span>
                                         </div>
                                     );
                                 })}
@@ -266,24 +266,24 @@ function Dashboard() {
                     )}
                 </article>
 
-                <article className="rounded-2xl border border-white/60 bg-white/70 p-5 shadow-sm backdrop-blur-xl dark:border-gray-700 dark:bg-gray-800/80 lg:col-span-2 sm:p-6">
+                <article className="rounded-2xl border border-white/50 bg-white/60 p-5 shadow-sm backdrop-blur-xl lg:col-span-2 sm:p-6">
                     <div className="mb-5">
-                        <h3 className="font-semibold text-gray-800 dark:text-gray-100">Spending by category</h3>
-                        <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">This month</p>
+                        <h3 className="font-semibold text-gray-800">Spending by category</h3>
+                        <p className="mt-1 text-sm text-gray-500">This month</p>
                     </div>
                     {loading ? (
                         <p className="py-8 text-center text-sm text-gray-500">Loading categories...</p>
                     ) : dashboardData.categories.length === 0 ? (
-                        <p className="py-8 text-center text-sm text-gray-500 dark:text-gray-400">No expenses recorded this month.</p>
+                        <p className="py-8 text-center text-sm text-gray-500">No expenses recorded this month.</p>
                     ) : (
                         <ul className="space-y-4">
                             {dashboardData.categories.map((category) => (
                                 <li key={category.name}>
                                     <div className="mb-1.5 flex items-center justify-between gap-3 text-sm">
-                                        <span className="truncate font-medium text-gray-700 dark:text-gray-200">{category.name}</span>
-                                        <span className="shrink-0 text-gray-600 dark:text-gray-300">{formatAmount(category.total)}</span>
+                                        <span className="truncate font-medium text-gray-700">{category.name}</span>
+                                        <span className="shrink-0 text-gray-600">{formatAmount(category.total)}</span>
                                     </div>
-                                    <div className="h-2 overflow-hidden rounded-full bg-gray-100 dark:bg-gray-700">
+                                    <div className="h-2 overflow-hidden rounded-full bg-gray-100">
                                         <div className="h-full rounded-full bg-blue-500" style={{ width: `${maximumCategoryTotal ? (category.total / maximumCategoryTotal) * 100 : 0}%` }} />
                                     </div>
                                 </li>
@@ -293,39 +293,39 @@ function Dashboard() {
                 </article>
             </div>
 
-            <article className="mb-6 overflow-hidden rounded-2xl border border-white/60 bg-white/70 shadow-sm backdrop-blur-xl dark:border-gray-700 dark:bg-gray-800/80">
-                <div className="flex items-center justify-between gap-3 border-b border-gray-100 px-5 py-4 dark:border-gray-700 sm:px-6">
+            <article className="mb-6 overflow-hidden rounded-2xl border border-white/50 bg-white/60 shadow-sm backdrop-blur-xl">
+                <div className="flex items-center justify-between gap-3 border-b border-gray-100 px-5 py-4 sm:px-6">
                     <div>
-                        <h3 className="font-semibold text-gray-800 dark:text-gray-100">Recent transactions</h3>
-                        <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">Your five latest expenses</p>
+                        <h3 className="font-semibold text-gray-800">Recent transactions</h3>
+                        <p className="mt-1 text-sm text-gray-500">Your five latest expenses</p>
                     </div>
-                    <Link to="/transactions" className="shrink-0 text-sm font-medium text-blue-600 hover:text-blue-700 dark:text-blue-400">View all</Link>
+                    <Link to="/transactions" className="shrink-0 text-sm font-medium text-blue-600 hover:text-blue-700">View all</Link>
                 </div>
                 {loading ? (
-                    <p className="p-8 text-center text-sm text-gray-500 dark:text-gray-400">Loading transactions...</p>
+                    <p className="p-8 text-center text-sm text-gray-500">Loading transactions...</p>
                 ) : dashboardData.recent.length === 0 ? (
                     <div className="px-5 py-10 text-center">
-                        <p className="font-medium text-gray-700 dark:text-gray-200">No transactions yet</p>
-                        <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">Add an expense to see it in your overview.</p>
+                        <p className="font-medium text-gray-700">No transactions yet</p>
+                        <p className="mt-1 text-sm text-gray-500">Add an expense to see it in your overview.</p>
                     </div>
                 ) : (
                     <>
-                        <div className="divide-y divide-gray-100 dark:divide-gray-700 md:hidden">
+                        <div className="divide-y divide-gray-100 md:hidden">
                             {dashboardData.recent.map((expense) => (
                                 <div key={expense._id} className="flex items-center justify-between gap-3 px-5 py-4">
                                     <div className="min-w-0">
-                                        <p className="truncate font-medium text-gray-800 dark:text-gray-100">{expense.title || "Untitled expense"}</p>
-                                        <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">
+                                        <p className="truncate font-medium text-gray-800">{expense.title || "Untitled expense"}</p>
+                                        <p className="mt-1 text-xs text-gray-500">
                                             {expense.category || "Uncategorized"} · {expenseDate(expense)?.toLocaleDateString() || "No date"}
                                         </p>
                                     </div>
-                                    <p className="shrink-0 text-sm font-semibold text-gray-800 dark:text-gray-100">{formatAmount(expense.amount)}</p>
+                                    <p className="shrink-0 text-sm font-semibold text-gray-800">{formatAmount(expense.amount)}</p>
                                 </div>
                             ))}
                         </div>
                         <div className="hidden overflow-x-auto md:block">
                             <table className="w-full min-w-[560px] text-left">
-                                <thead className="bg-gray-50/70 text-xs uppercase tracking-wide text-gray-500 dark:bg-gray-900/40 dark:text-gray-400">
+                                <thead className="bg-gray-50/70 text-xs uppercase tracking-wide text-gray-500">
                                     <tr>
                                         <th className="px-6 py-3 font-medium">Description</th>
                                         <th className="px-6 py-3 font-medium">Category</th>
@@ -333,13 +333,13 @@ function Dashboard() {
                                         <th className="px-6 py-3 text-right font-medium">Amount</th>
                                     </tr>
                                 </thead>
-                                <tbody className="divide-y divide-gray-100 dark:divide-gray-700">
+                                <tbody className="divide-y divide-gray-100">
                                     {dashboardData.recent.map((expense) => (
                                         <tr key={expense._id} className="text-sm">
-                                            <td className="px-6 py-4 font-medium text-gray-800 dark:text-gray-100">{expense.title || "Untitled expense"}</td>
-                                            <td className="px-6 py-4 text-gray-600 dark:text-gray-300">{expense.category || "Uncategorized"}</td>
-                                            <td className="px-6 py-4 text-gray-500 dark:text-gray-400">{expenseDate(expense)?.toLocaleDateString() || "No date"}</td>
-                                            <td className="px-6 py-4 text-right font-semibold text-gray-800 dark:text-gray-100">{formatAmount(expense.amount)}</td>
+                                            <td className="px-6 py-4 font-medium text-gray-800">{expense.title || "Untitled expense"}</td>
+                                            <td className="px-6 py-4 text-gray-600">{expense.category || "Uncategorized"}</td>
+                                            <td className="px-6 py-4 text-gray-500">{expenseDate(expense)?.toLocaleDateString() || "No date"}</td>
+                                            <td className="px-6 py-4 text-right font-semibold text-gray-800">{formatAmount(expense.amount)}</td>
                                         </tr>
                                     ))}
                                 </tbody>
@@ -351,14 +351,14 @@ function Dashboard() {
 
             <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
                 <div>
-                    <h3 className="font-semibold text-gray-800 dark:text-gray-100">Expense manager</h3>
-                    <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">Add, edit, or remove recorded expenses.</p>
+                    <h3 className="font-semibold text-gray-800">Expense manager</h3>
+                    <p className="mt-1 text-sm text-gray-500">Add, edit, or remove recorded expenses.</p>
                 </div>
                 <button
                     type="button"
                     onClick={() => setManagerOpen((open) => !open)}
                     aria-expanded={managerOpen}
-                    className="rounded-xl border border-gray-200 bg-white/70 px-4 py-2 text-sm font-medium text-gray-700 transition hover:bg-white dark:border-gray-700 dark:bg-gray-800 dark:text-gray-200 dark:hover:bg-gray-700"
+                    className="rounded-xl border border-gray-200 bg-white/70 px-4 py-2 text-sm font-medium text-gray-700 transition hover:bg-white"
                 >
                     {managerOpen ? "Hide manager" : "Open manager"}
                 </button>
@@ -366,45 +366,45 @@ function Dashboard() {
 
             {managerOpen && (
                 <div className="space-y-5">
-                    <article className="rounded-2xl border border-white/60 bg-white/70 p-5 shadow-sm backdrop-blur-xl dark:border-gray-700 dark:bg-gray-800/80 sm:p-6">
-                        <h3 className="mb-5 font-semibold text-gray-800 dark:text-gray-100">{editingId ? "Edit expense" : "Add expense"}</h3>
+                    <article className="rounded-2xl border border-white/50 bg-white/60 p-5 shadow-sm backdrop-blur-xl sm:p-6">
+                        <h3 className="mb-5 font-semibold text-gray-800">{editingId ? "Edit expense" : "Add expense"}</h3>
                         <form onSubmit={handleSubmit} className="grid gap-4 md:grid-cols-2">
-                            <label className="text-sm font-medium text-gray-700 dark:text-gray-300">
+                            <label className="text-sm font-medium text-gray-700">
                                 Title
-                                <input name="title" value={formData.title} onChange={handleChange} placeholder="e.g. Dinner" required className="mt-1.5 w-full rounded-xl border border-gray-200 bg-white px-4 py-2.5 text-gray-800 outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-100 dark:border-gray-600 dark:bg-gray-900 dark:text-gray-100" />
+                                <input name="title" value={formData.title} onChange={handleChange} placeholder="e.g. Dinner" required className="mt-1.5 w-full rounded-xl border border-gray-200 bg-white/70 px-4 py-2.5 text-gray-800 outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-100" />
                             </label>
-                            <label className="text-sm font-medium text-gray-700 dark:text-gray-300">
+                            <label className="text-sm font-medium text-gray-700">
                                 Amount
-                                <input name="amount" type="number" min="0" step="0.01" value={formData.amount} onChange={handleChange} placeholder="e.g. 500" required className="mt-1.5 w-full rounded-xl border border-gray-200 bg-white px-4 py-2.5 text-gray-800 outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-100 dark:border-gray-600 dark:bg-gray-900 dark:text-gray-100" />
+                                <input name="amount" type="number" min="0" step="0.01" value={formData.amount} onChange={handleChange} placeholder="e.g. 500" required className="mt-1.5 w-full rounded-xl border border-gray-200 bg-white/70 px-4 py-2.5 text-gray-800 outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-100" />
                             </label>
-                            <label className="text-sm font-medium text-gray-700 dark:text-gray-300">
+                            <label className="text-sm font-medium text-gray-700">
                                 Category
-                                <input name="category" value={formData.category} onChange={handleChange} placeholder="e.g. Food" required className="mt-1.5 w-full rounded-xl border border-gray-200 bg-white px-4 py-2.5 text-gray-800 outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-100 dark:border-gray-600 dark:bg-gray-900 dark:text-gray-100" />
+                                <input name="category" value={formData.category} onChange={handleChange} placeholder="e.g. Food" required className="mt-1.5 w-full rounded-xl border border-gray-200 bg-white/70 px-4 py-2.5 text-gray-800 outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-100" />
                             </label>
-                            <label className="text-sm font-medium text-gray-700 dark:text-gray-300">
+                            <label className="text-sm font-medium text-gray-700">
                                 Date
-                                <input name="date" type="date" value={formData.date} onChange={handleChange} required className="mt-1.5 w-full rounded-xl border border-gray-200 bg-white px-4 py-2.5 text-gray-800 outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-100 dark:border-gray-600 dark:bg-gray-900 dark:text-gray-100" />
+                                <input name="date" type="date" value={formData.date} onChange={handleChange} required className="mt-1.5 w-full rounded-xl border border-gray-200 bg-white/70 px-4 py-2.5 text-gray-800 outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-100" />
                             </label>
-                            <label className="text-sm font-medium text-gray-700 dark:text-gray-300 md:col-span-2">
+                            <label className="text-sm font-medium text-gray-700 md:col-span-2">
                                 Description <span className="font-normal text-gray-400">(optional)</span>
-                                <textarea name="description" value={formData.description} onChange={handleChange} rows="2" placeholder="Add a note..." className="mt-1.5 w-full resize-y rounded-xl border border-gray-200 bg-white px-4 py-2.5 text-gray-800 outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-100 dark:border-gray-600 dark:bg-gray-900 dark:text-gray-100" />
+                                <textarea name="description" value={formData.description} onChange={handleChange} rows="2" placeholder="Add a note..." className="mt-1.5 w-full resize-y rounded-xl border border-gray-200 bg-white/70 px-4 py-2.5 text-gray-800 outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-100" />
                             </label>
                             <div className="flex flex-wrap items-center gap-3 md:col-span-2">
-                                <button type="submit" className="rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-blue-700">{editingId ? "Save changes" : "Add expense"}</button>
-                                {editingId && <button type="button" onClick={() => { resetForm(); setMessage(""); }} className="rounded-xl bg-gray-100 px-5 py-2.5 text-sm font-medium text-gray-700 hover:bg-gray-200 dark:bg-gray-700 dark:text-gray-200">Cancel edit</button>}
-                                {message && <p role="status" className="text-sm text-gray-600 dark:text-gray-300">{message}</p>}
+                                <button type="submit" className="rounded-xl bg-blue-500/90 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-blue-600">{editingId ? "Save changes" : "Add expense"}</button>
+                                {editingId && <button type="button" onClick={() => { resetForm(); setMessage(""); }} className="rounded-xl bg-gray-100 px-5 py-2.5 text-sm font-medium text-gray-700 hover:bg-gray-200">Cancel edit</button>}
+                                {message && <p role="status" className="text-sm text-gray-600">{message}</p>}
                             </div>
                         </form>
                     </article>
 
-                    <article className="overflow-hidden rounded-2xl border border-white/60 bg-white/70 shadow-sm backdrop-blur-xl dark:border-gray-700 dark:bg-gray-800/80">
-                        <div className="flex flex-col gap-3 border-b border-gray-100 p-4 dark:border-gray-700 sm:flex-row sm:items-center sm:justify-between sm:p-5">
-                            <h3 className="font-semibold text-gray-800 dark:text-gray-100">All expenses</h3>
+                    <article className="overflow-hidden rounded-2xl border border-white/50 bg-white/60 shadow-sm backdrop-blur-xl">
+                        <div className="flex flex-col gap-3 border-b border-gray-100 p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
+                            <h3 className="font-semibold text-gray-800">All expenses</h3>
                             <div className="flex flex-col gap-3 sm:flex-row">
                                 <label className="sr-only" htmlFor="dashboard-expense-search">Search expenses</label>
-                                <input id="dashboard-expense-search" type="search" placeholder="Search expenses..." value={search} onChange={(event) => setSearch(event.target.value)} className="rounded-xl border border-gray-200 bg-white px-4 py-2.5 text-sm text-gray-800 outline-none focus:border-blue-400 dark:border-gray-600 dark:bg-gray-900 dark:text-gray-100" />
+                                <input id="dashboard-expense-search" type="search" placeholder="Search expenses..." value={search} onChange={(event) => setSearch(event.target.value)} className="rounded-xl border border-gray-200 bg-white/70 px-4 py-2.5 text-sm text-gray-800 outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-100" />
                                 <label className="sr-only" htmlFor="dashboard-category-filter">Filter expenses by category</label>
-                                <select id="dashboard-category-filter" value={categoryFilter} onChange={(event) => setCategoryFilter(event.target.value)} className="rounded-xl border border-gray-200 bg-white px-4 py-2.5 text-sm text-gray-700 outline-none focus:border-blue-400 dark:border-gray-600 dark:bg-gray-900 dark:text-gray-100">
+                                <select id="dashboard-category-filter" value={categoryFilter} onChange={(event) => setCategoryFilter(event.target.value)} className="rounded-xl border border-gray-200 bg-white/70 px-4 py-2.5 text-sm text-gray-700 outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-100">
                                     {categories.map((category) => <option key={category} value={category}>{category}</option>)}
                                 </select>
                             </div>
@@ -412,23 +412,23 @@ function Dashboard() {
                         {loading ? (
                             <p className="p-8 text-center text-sm text-gray-500">Loading expenses...</p>
                         ) : filteredExpenses.length === 0 ? (
-                            <p className="p-8 text-center text-sm text-gray-500 dark:text-gray-400">No matching expenses found.</p>
+                            <p className="p-8 text-center text-sm text-gray-500">No matching expenses found.</p>
                         ) : (
-                            <div className="divide-y divide-gray-100 dark:divide-gray-700">
+                            <div className="divide-y divide-gray-100">
                                 {filteredExpenses.map((expense) => (
                                     <div key={expense._id} className="flex flex-col gap-4 p-4 sm:flex-row sm:items-center sm:justify-between sm:px-5">
                                         <div className="min-w-0">
-                                            <p className="truncate font-medium text-gray-800 dark:text-gray-100">{expense.title}</p>
-                                            <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
+                                            <p className="truncate font-medium text-gray-800">{expense.title}</p>
+                                            <p className="mt-1 text-sm text-gray-500">
                                                 {expense.category || "Uncategorized"} · {expenseDate(expense)?.toLocaleDateString() || "No date"}
                                                 {expense.description ? ` · ${expense.description}` : ""}
                                             </p>
                                         </div>
                                         <div className="flex shrink-0 items-center justify-between gap-4 sm:justify-end">
-                                            <span className="font-semibold text-gray-800 dark:text-gray-100">{formatAmount(expense.amount)}</span>
+                                            <span className="font-semibold text-gray-800">{formatAmount(expense.amount)}</span>
                                             <div className="flex gap-2">
-                                                <button type="button" onClick={() => handleEdit(expense)} className="rounded-lg bg-amber-100 px-3 py-2 text-sm font-medium text-amber-800 hover:bg-amber-200 dark:bg-amber-900/40 dark:text-amber-200">Edit</button>
-                                                <button type="button" onClick={() => handleDelete(expense._id)} className="rounded-lg bg-red-50 px-3 py-2 text-sm font-medium text-red-700 hover:bg-red-100 dark:bg-red-900/30 dark:text-red-300">Delete</button>
+                                                <button type="button" onClick={() => handleEdit(expense)} className="rounded-lg bg-blue-50 px-3 py-2 text-sm font-medium text-blue-700 hover:bg-blue-100">Edit</button>
+                                                <button type="button" onClick={() => handleDelete(expense._id)} className="rounded-lg bg-red-50 px-3 py-2 text-sm font-medium text-red-700 hover:bg-red-100">Delete</button>
                                             </div>
                                         </div>
                                     </div>
